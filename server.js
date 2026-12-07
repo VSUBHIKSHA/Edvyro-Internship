@@ -1,24 +1,50 @@
+
 const express = require("express");
 const path = require("path");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+
 const internshipRoutes = require("./routers/internships");
+const boardRoutes = require("./routers/board");
+const applicationRoutes = require("./routers/applications");
+
 const app = express();
 const PORT = 3000;
 
-// Middleware
-app.use(express.json());
+// Security headers
+app.use(helmet());
+
+// Request size limit
+app.use(express.json({ limit: "10kb" }));
+
+// API rate limiter
+const apiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many requests. Please try again later."
+    }
+});
+
+app.use("/api", apiLimiter);
 
 // Serve frontend files
 app.use(express.static(__dirname));
 
 // API routes
 app.use("/api/internships", internshipRoutes);
+app.use("/api/board/internships", boardRoutes);
+app.use("/api/applications", applicationRoutes);
 
 // Home route
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// Invalid route handler
+// 404 handler
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -28,15 +54,13 @@ app.use((req, res) => {
 
 // Error handler
 app.use((err, req, res, next) => {
-    console.error(err);
-
+    console.error(err.message);
     res.status(500).json({
         success: false,
         message: "Internal server error"
     });
 });
 
-// Start server
 app.listen(PORT, () => {
     console.log(`InternshipHub Pro running at http://localhost:${PORT}`);
 });
