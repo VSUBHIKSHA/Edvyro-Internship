@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover and explore internship opportunities.">
+    <title>InternshipHub Pro | Find Your Future</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <h2 class="logo">Internship<span>Hub.</span></h2>
+
+        <p class="menu-title">MENU</p>
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#internships">⌕ Explore Internships</a>
+            <a href="#saved">♡ Saved Internships</a>
+            <a href="#applications">▤ Applications</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <h3>Build Your Future</h3>
+            <p>Discover opportunities and grow your career.</p>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="welcome">WELCOME TO INTERNSHIPHUB</p>
+                <h1>Find Your Next Opportunity</h1>
+                <p class="subtitle">Explore internships. Learn skills. Build your future.</p>
+            </div>
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle dark mode">☾</button>
+        </header>
+
+        <section class="hero">
+            <div>
+                <span class="hero-tag">YOUR CAREER STARTS HERE</span>
+                <h2>Turn Your Skills Into<br>Real Experience.</h2>
+                <p>Explore exciting internships and take the next step in your career journey.</p>
+                <a href="#internships" class="hero-btn">Explore Opportunities →</a>
+            </div>
+            <div class="hero-art" aria-hidden="true">🚀</div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>💼</span>
+                <p>Total Internships</p>
+                <h2 id="totalCount">6</h2>
+            </div>
+            <div class="stat-card">
+                <span>♡</span>
+                <p>Saved Internships</p>
+                <h2 id="savedCount">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>📨</span>
+                <p>Applications</p>
+                <h2 id="appliedCount">0</h2>
+            </div>
+        </section>
+
+        <section class="listing-section" id="internships">
+
+            <div class="section-heading">
+                <div>
+                    <p class="welcome">OPPORTUNITIES</p>
+                    <h2>Explore Internships</h2>
+                </div>
+                <span class="result-count" id="resultCount">6 opportunities</span>
+            </div>
+
+            <div class="search-box">
+                <input type="search" id="searchInput"
+                    placeholder="Search role, company or skills..."
+                    aria-label="Search internships">
+                <button id="searchButton">Search</button>
+            </div>
+
+            <div class="filters">
+                <label for="domainFilter">Domain</label>
+                <select id="domainFilter">
+                    <option value="all">All Domains</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
+                </select>
+
+                <label for="modeFilter">Mode</label>
+                <select id="modeFilter">
+                    <option value="all">All Modes</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="On-site">On-site</option>
+                </select>
+
+                <label for="sortFilter">Sort</label>
+                <select id="sortFilter">
+                    <option value="latest">Latest</option>
+                    <option value="az">A to Z</option>
+                </select>
+            </div>
+
+            <div class="internship-grid" id="internshipGrid"></div>
+
+            <p id="emptyMessage" hidden>No internships found. Try another search.</p>
+        </section>
+
+        <section class="saved-section" id="saved">
+            <h2>Saved Opportunities</h2>
+            <p>Your bookmarked internships will be available here.</p>
+            <div id="savedList"></div>
+        </section>
+
+        <section class="applications-section" id="applications">
+            <h2>My Applications</h2>
+            <p>Track the internships you have applied for.</p>
+            <div id="applicationList"></div>
+        </section>
+
+        <footer>
+            <p>© 2026 InternshipHub Pro. Designed for your future.</p>
+        </footer>
+
+    </main>
+</div>
+
+<div class="modal" id="detailsModal" role="dialog"
+    aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-content">
+        <button id="closeModal" class="close-btn" aria-label="Close details">×</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
