@@ -9,7 +9,7 @@ const boardRoutes = require("./routers/board");
 const applicationRoutes = require("./routers/applications");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Security headers
 app.use(helmet());
@@ -61,6 +61,6 @@ app.use((err, req, res, next) => {
     });
 });
 
-app.listen(PORT, () => {
-    console.log(`InternshipHub Pro running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`InternshipHub Pro running on port ${PORT}`);
 });
