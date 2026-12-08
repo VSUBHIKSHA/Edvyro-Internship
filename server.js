@@ -9,6 +9,7 @@ const boardRoutes = require("./routers/board");
 const applicationRoutes = require("./routers/applications");
 
 const app = express();
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 3000;
 
 // Security headers
@@ -44,14 +45,6 @@ app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
 
-// 404 handler
-app.use((req, res) => {
-    res.status(404).json({
-        success: false,
-        message: "Route not found"
-    });
-});
-
 // Error handler
 app.use((err, req, res, next) => {
     console.error(err.message);
@@ -59,6 +52,27 @@ app.use((err, req, res, next) => {
         success: false,
         message: "Internal server error"
     });
+});
+
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "InternshipHub Pro is running",
+        timestamp: new Date().toISOString()
+    });
+});
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: "Route not found"
+    });
+});
+app.use((req, res, next) => {
+    console.log(
+        `${new Date().toISOString()} - ${req.method} ${req.url}`
+    );
+    next();
 });
 
 app.listen(PORT, "0.0.0.0", () => {
