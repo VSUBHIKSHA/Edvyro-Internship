@@ -1,63 +1,105 @@
-# InternshipHub Pro – REST API & Persistent Data
+# InternshipHub Pro – Secure Internship Application Platform
 
 ## Project Overview
-InternshipHub Pro is a responsive internship listing platform developed using HTML, CSS, JavaScript, Node.js, Express.js and SQLite.
 
-This project implements RESTful APIs to create, retrieve, update and delete internship records. SQLite is used for persistent data storage.
+InternshipHub Pro is a responsive internship listing and application platform developed using HTML, CSS, JavaScript, Node.js, Express.js and SQLite.
+
+The project provides RESTful APIs for internship management, displays internship opportunities, and allows users to submit applications through a validated application form.
+
+SQLite provides persistent data storage for applications, while JSON seed data is used for internship listings.
 
 ## Technologies Used
-- HTML
-- CSS
+
+- HTML5
+- CSS3
 - JavaScript
 - Node.js
 - Express.js
 - SQLite
 - better-sqlite3
+- Helmet
+- express-rate-limit
 
 ## Features
-- Create new internship records
-- Retrieve all internships
+
+### Internship Board
+- Display internship opportunities
+- Search internships
+- Filter by domain and work mode
+- Sort internship listings
+- View internship details
+- Bookmark internships
+
+### Application Management
+- Apply for internships using an application form
+- Client-side and server-side validation
+- Validate name, email and phone number
+- Validate HTTPS resume URLs
+- Prevent duplicate applications
+- Store application details in SQLite
+
+### REST API
+- Create internship records
+- Retrieve all internship records
 - Retrieve internship details by ID
-- Update existing internship records
+- Update internship records
 - Delete internship records
+- Retrieve internship board data
+- Submit internship applications
+
+### Security
+- Helmet security headers
+- API rate limiting
+- Request body size limit
+- Parameterized SQL queries
 - Input validation
-- Pagination support
-- Persistent SQLite database storage
+- Duplicate application prevention
 
 ## Project Structure
+
 ```text
 Edvyro_Internship/
+├── data/
+│   └── internships.json
 ├── database/
-│   ├── db.js
-│   └── internships.db
+│   └── db.js
 ├── routers/
-│   └── internships.js
-├── node_modules/
+│   ├── internships.js
+│   ├── board.js
+│   └── applications.js
 ├── index.html
 ├── style.css
 ├── script.js
 ├── server.js
 ├── package.json
+├── package-lock.json
+├── .gitignore
 └── README.md
 ```
 
 ## Installation and Setup
 
 1. Install Node.js.
-2. Open the project folder in VS Code.
-3. Install dependencies:
+2. Clone the repository:
+
+```bash
+git clone https://github.com/VSUBHIKSHA/Edvyro-Internship.git
+```
+
+3. Open the project folder in VS Code.
+4. Install dependencies:
 
 ```bash
 npm install
 ```
 
-4. Start the server:
+5. Start the server:
 
 ```bash
 node server.js
 ```
 
-5. Open the application:
+6. Open the application:
 
 ```text
 http://localhost:3000
@@ -65,20 +107,37 @@ http://localhost:3000
 
 ## API Endpoints
 
-Base URL: `http://localhost:3000/api/internships`
+### Internship CRUD API
+
+Base URL: `/api/internships`
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Get all internships |
-| GET | /:id | Get internship by ID |
-| POST | / | Create internship |
-| PUT | /:id | Update internship |
-| DELETE | /:id | Delete internship |
+| GET | `/` | Get all internships |
+| GET | `/:id` | Get internship by ID |
+| POST | `/` | Create internship |
+| PUT | `/:id` | Update internship |
+| DELETE | `/:id` | Delete internship |
+
+### Internship Board API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/board/internships` | Retrieve internship listings |
+
+### Application API
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/applications` | Submit an internship application |
 
 ## Database
-SQLite database is used to store internship information permanently.
 
-Fields include:
+SQLite is used for persistent data storage.
+
+The database contains:
+
+### Internships Table
 - ID
 - Title
 - Company
@@ -91,15 +150,42 @@ Fields include:
 - Description
 - Created At
 
+### Applications Table
+- ID
+- Internship ID
+- Applicant Name
+- Email
+- Phone
+- Resume URL
+- Created At
+
+A unique constraint on internship ID and email prevents duplicate applications for the same internship.
+
+## Security Implementation
+
+- Helmet adds security-related HTTP headers.
+- Express Rate Limit restricts API requests to 100 requests per 15 minutes.
+- Express JSON middleware limits request body size to 10 KB.
+- Prepared SQL statements help prevent SQL injection.
+- Server-side validation checks application details before storing them.
+- Sensitive applicant details are not included in error messages.
+
 ## Testing
-The following operations were tested successfully:
-- GET all internships
-- GET internship by ID
-- POST new internship
-- PUT update internship
-- DELETE internship
-- Empty input validation
-- Database persistence after server restart
+
+The following operations have been tested:
+
+- Internship API operations
+- Internship board data retrieval
+- Application form submission
+- Application data storage in SQLite
+- Duplicate application prevention
+- Application field validation
+- Database persistence
+
+## GitHub Repository
+
+https://github.com/VSUBHIKSHA/Edvyro-Internship
 
 ## Conclusion
-InternshipHub Pro demonstrates REST API development using Node.js and Express.js with SQLite persistent database integration.
+
+InternshipHub Pro demonstrates full-stack application development using Node.js, Express.js and SQLite. It integrates REST APIs, persistent data storage, internship search and filtering, application management and essential security features.
