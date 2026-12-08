@@ -189,3 +189,19 @@ https://github.com/VSUBHIKSHA/Edvyro-Internship
 ## Conclusion
 
 InternshipHub Pro demonstrates full-stack application development using Node.js, Express.js and SQLite. It integrates REST APIs, persistent data storage, internship search and filtering, application management and essential security features.
+
+## Health Check
+
+The application provides a health check endpoint to monitor server availability.
+
+Endpoint: GET /api/health
+
+Response:
+{
+  "success": true,
+  "message": "InternshipHub Pro is running"
+}
+
+## Logging
+
+The application logs incoming HTTP requests with timestamps, request methods, and URLs for monitoring and debugging.
